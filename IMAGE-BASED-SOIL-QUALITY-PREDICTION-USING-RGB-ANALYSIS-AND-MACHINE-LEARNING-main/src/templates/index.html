@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Data Form</title>
+</head>
+<body>
+    <h2>Predicted Data</h2>
+    <form>
+        <table border="1">
+            <tr>
+                {% for col in columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+            {% for row in data %}
+            <tr>
+                {% for col in columns %}
+                <td><input type="text" name="{{ col }}" value="{{ row[col] }}"></td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <!-- <input type="submit" value="Submit"> -->
+    </form>
+    <style>
+        .h2{
+            font-family: cursive;
+        }
+    </style>
+</body>
+</html>
